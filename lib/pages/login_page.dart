@@ -83,7 +83,7 @@ class LoginPage extends StatelessWidget {
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => dashboard_page(),
+                         builder: (context) => Dashboard(),
                         ),
                       );
                     },
