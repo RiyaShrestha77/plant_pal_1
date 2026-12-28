@@ -6,12 +6,6 @@ import 'package:plant_pal/pages/sign_in_page.dart';
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
 
-  final TextEditingController _emailController =
-      TextEditingController();
-
-  final TextEditingController _passwordController =
-      TextEditingController();
-
   final ValueNotifier<bool> _rememberMe = ValueNotifier<bool>(false);
 
   final Color backgroundColor = const Color(0xFFF8F7F1);
@@ -23,7 +17,6 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: backgroundColor,
-
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(
@@ -31,11 +24,9 @@ class LoginPage extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 500),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 17),
-
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     const SizedBox(height: 45),
 
                     // HEADER
@@ -54,9 +45,7 @@ class LoginPage extends StatelessWidget {
                             size: 27,
                           ),
                         ),
-
                         const SizedBox(width: 12),
-
                         Text(
                           'PlantPal',
                           style: TextStyle(
@@ -65,9 +54,7 @@ class LoginPage extends StatelessWidget {
                             color: darkGreen,
                           ),
                         ),
-
                         const Spacer(),
-
                         Text(
                           'WELCOME BACK',
                           style: TextStyle(
@@ -81,7 +68,7 @@ class LoginPage extends StatelessWidget {
 
                     const SizedBox(height: 32),
 
-                    // PLANT BANNER IMAGE
+                    // PLANT IMAGE
                     ClipRRect(
                       borderRadius: BorderRadius.circular(13),
                       child: Image.asset(
@@ -89,6 +76,18 @@ class LoginPage extends StatelessWidget {
                         height: 183,
                         width: double.infinity,
                         fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            height: 183,
+                            width: double.infinity,
+                            color: const Color(0xFFE1EAD9),
+                            child: Icon(
+                              Icons.local_florist,
+                              size: 65,
+                              color: primaryGreen,
+                            ),
+                          );
+                        },
                       ),
                     ),
 
@@ -131,7 +130,6 @@ class LoginPage extends StatelessWidget {
 
                     // EMAIL FIELD
                     TextField(
-                      controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         hintText: 'Enter your email',
@@ -183,7 +181,6 @@ class LoginPage extends StatelessWidget {
 
                     // PASSWORD FIELD
                     TextField(
-                      controller: _passwordController,
                       obscureText: true,
                       decoration: InputDecoration(
                         hintText: 'Enter your password',
@@ -222,34 +219,41 @@ class LoginPage extends StatelessWidget {
                     const SizedBox(height: 17),
 
                     // REMEMBER ME + FORGOT PASSWORD
-                    Row(
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        ValueListenableBuilder<bool>(
-                          valueListenable: _rememberMe,
-                          builder: (context, value, child) {
-                            return Checkbox(
-                              value: value,
-                              activeColor: primaryGreen,
-                              side: BorderSide(color: primaryGreen),
-                              onChanged: (newValue) {
-                                _rememberMe.value = newValue ?? false;
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ValueListenableBuilder<bool>(
+                              valueListenable: _rememberMe,
+                              builder: (context, value, child) {
+                                return Checkbox(
+                                  value: value,
+                                  activeColor: primaryGreen,
+                                  side: BorderSide(
+                                    color: primaryGreen,
+                                  ),
+                                  onChanged: (newValue) {
+                                    _rememberMe.value =
+                                        newValue ?? false;
+                                  },
+                                );
                               },
-                            );
-                          },
+                            ),
+                            const Text(
+                              'Remember me',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Color(0xFF34483A),
+                              ),
+                            ),
+                          ],
                         ),
 
-                        const Text(
-                          'Remember me',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Color(0xFF34483A),
-                          ),
-                        ),
-
-                        const Spacer(),
-
-                        GestureDetector(
-                          onTap: () {
+                        TextButton(
+                          onPressed: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text(
@@ -323,7 +327,6 @@ class LoginPage extends StatelessWidget {
                             color: textGrey,
                           ),
                         ),
-
                         GestureDetector(
                           onTap: () {
                             Navigator.push(
@@ -351,6 +354,7 @@ class LoginPage extends StatelessWidget {
                     Center(
                       child: Text(
                         'PlantPal · Small routines. Thriving plants.',
+                        textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 12,
                           color: textGrey,
