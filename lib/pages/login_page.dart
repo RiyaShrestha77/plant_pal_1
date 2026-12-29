@@ -1,17 +1,31 @@
-
 import 'package:flutter/material.dart';
 import 'package:plant_pal/pages/dashboard_page.dart';
 import 'package:plant_pal/pages/sign_in_page.dart';
 
-class LoginPage extends StatelessWidget {
-  LoginPage({super.key});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
   final ValueNotifier<bool> _rememberMe = ValueNotifier<bool>(false);
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   final Color backgroundColor = const Color(0xFFF8F7F1);
   final Color primaryGreen = const Color(0xFF557B60);
   final Color darkGreen = const Color(0xFF263D2D);
   final Color textGrey = const Color(0xFF758078);
+
+  @override
+  void dispose() {
+    _rememberMe.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +42,6 @@ class LoginPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 45),
-
-                    // HEADER
                     Row(
                       children: [
                         Container(
@@ -46,15 +58,18 @@ class LoginPage extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        Text(
-                          'PlantPal',
-                          style: TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.bold,
-                            color: darkGreen,
+                        Flexible(
+                          child: Text(
+                            'PlantPal',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                              color: darkGreen,
+                            ),
                           ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         Text(
                           'WELCOME BACK',
                           style: TextStyle(
@@ -65,10 +80,7 @@ class LoginPage extends StatelessWidget {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 32),
-
-                    // PLANT IMAGE
                     ClipRRect(
                       borderRadius: BorderRadius.circular(13),
                       child: Image.asset(
@@ -90,12 +102,9 @@ class LoginPage extends StatelessWidget {
                         },
                       ),
                     ),
-
                     const SizedBox(height: 33),
-
-                    // WELCOME TEXT
                     Text(
-                      'Welcome back, plant\nlover.',
+                      'Welcome back, plant lover.',
                       style: TextStyle(
                         fontSize: 32,
                         height: 1.2,
@@ -103,20 +112,12 @@ class LoginPage extends StatelessWidget {
                         color: darkGreen,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
                     Text(
                       'Your little jungle is waiting for you.',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: textGrey,
-                      ),
+                      style: TextStyle(fontSize: 16, color: textGrey),
                     ),
-
                     const SizedBox(height: 30),
-
-                    // EMAIL LABEL
                     Text(
                       'Email address',
                       style: TextStyle(
@@ -125,19 +126,14 @@ class LoginPage extends StatelessWidget {
                         color: darkGreen,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
-                    // EMAIL FIELD
                     TextField(
+                      controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         hintText: 'Enter your email',
                         hintStyle: TextStyle(color: textGrey),
-                        prefixIcon: Icon(
-                          Icons.mail_outline,
-                          color: textGrey,
-                        ),
+                        prefixIcon: Icon(Icons.mail_outline, color: textGrey),
                         filled: true,
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
@@ -146,28 +142,19 @@ class LoginPage extends StatelessWidget {
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE0E5DC),
-                          ),
+                          borderSide: const BorderSide(color: Color(0xFFE0E5DC)),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE0E5DC),
-                          ),
+                          borderSide: const BorderSide(color: Color(0xFFE0E5DC)),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: primaryGreen,
-                          ),
+                          borderSide: BorderSide(color: primaryGreen),
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 23),
-
-                    // PASSWORD LABEL
                     Text(
                       'Password',
                       style: TextStyle(
@@ -176,19 +163,14 @@ class LoginPage extends StatelessWidget {
                         color: darkGreen,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
-                    // PASSWORD FIELD
                     TextField(
+                      controller: _passwordController,
                       obscureText: true,
                       decoration: InputDecoration(
                         hintText: 'Enter your password',
                         hintStyle: TextStyle(color: textGrey),
-                        prefixIcon: Icon(
-                          Icons.lock_outline,
-                          color: textGrey,
-                        ),
+                        prefixIcon: Icon(Icons.lock_outline, color: textGrey),
                         filled: true,
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
@@ -197,28 +179,19 @@ class LoginPage extends StatelessWidget {
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE0E5DC),
-                          ),
+                          borderSide: const BorderSide(color: Color(0xFFE0E5DC)),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE0E5DC),
-                          ),
+                          borderSide: const BorderSide(color: Color(0xFFE0E5DC)),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: primaryGreen,
-                          ),
+                          borderSide: BorderSide(color: primaryGreen),
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 17),
-
-                    // REMEMBER ME + FORGOT PASSWORD
                     Wrap(
                       alignment: WrapAlignment.spaceBetween,
                       crossAxisAlignment: WrapCrossAlignment.center,
@@ -232,12 +205,9 @@ class LoginPage extends StatelessWidget {
                                 return Checkbox(
                                   value: value,
                                   activeColor: primaryGreen,
-                                  side: BorderSide(
-                                    color: primaryGreen,
-                                  ),
+                                  side: BorderSide(color: primaryGreen),
                                   onChanged: (newValue) {
-                                    _rememberMe.value =
-                                        newValue ?? false;
+                                    _rememberMe.value = newValue ?? false;
                                   },
                                 );
                               },
@@ -251,7 +221,6 @@ class LoginPage extends StatelessWidget {
                             ),
                           ],
                         ),
-
                         TextButton(
                           onPressed: () {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -273,10 +242,7 @@ class LoginPage extends StatelessWidget {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 17),
-
-                    // LOGIN BUTTON
                     SizedBox(
                       width: double.infinity,
                       height: 53,
@@ -285,7 +251,7 @@ class LoginPage extends StatelessWidget {
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => Dashboard(),
+                              builder: (context) => const Dashboard(),
                             ),
                           );
                         },
@@ -313,26 +279,20 @@ class LoginPage extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 28),
-
-                    // CREATE ACCOUNT
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
                       children: [
                         Text(
                           'New to PlantPal? ',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: textGrey,
-                          ),
+                          style: TextStyle(fontSize: 15, color: textGrey),
                         ),
                         GestureDetector(
                           onTap: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => SignInPage(),
+                                builder: (context) =>  SignInPage(),
                               ),
                             );
                           },
@@ -347,21 +307,14 @@ class LoginPage extends StatelessWidget {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 35),
-
-                    // FOOTER
                     Center(
                       child: Text(
                         'PlantPal · Small routines. Thriving plants.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: textGrey,
-                        ),
+                        style: TextStyle(fontSize: 12, color: textGrey),
                       ),
                     ),
-
                     const SizedBox(height: 30),
                   ],
                 ),
