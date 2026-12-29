@@ -14,7 +14,7 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  final Color backgroundColor = const Color(0xFFF8F7F1);
+ Color backgroundColor = const Color(0xFFF8F7F1);
   final Color primaryGreen = const Color(0xFF557B60);
   final Color darkGreen = const Color(0xFF263D2D);
   final Color textGrey = const Color(0xFF758078);
