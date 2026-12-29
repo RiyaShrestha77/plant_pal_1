@@ -1,5 +1,5 @@
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:plant_pal/pages/dashboard_page.dart';
 
 class SignInPage extends StatelessWidget {

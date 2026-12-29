@@ -1,6 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter/material.dart';
 import 'package:plant_pal/pages/splash_screen_pages.dart';
+
+void main() {
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -11,8 +15,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Plant Pal',
       theme: ThemeData(
-        primarySwatch: Colors.green,
-       
+        useMaterial3: true,
+        colorSchemeSeed: Colors.green,
       ),
       home: const SplashScreenPage(),
     );
