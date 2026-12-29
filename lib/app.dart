@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
       title: 'Plant Pal',
       theme: ThemeData(
         primarySwatch: Colors.green,
-        useMaterial3: true,
+       
       ),
       home: const SplashScreenPage(),
     );
